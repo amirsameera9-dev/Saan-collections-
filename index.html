@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Discover elegant artificial jewellery and handmade crochet creations at SAAN Collection.">
+  <meta name="theme-color" content="#5b3548">
+  <title>SAAN Collection | Jewellery & Crochet</title>
+  <style>
+    :root{--plum:#5b3548;--rose:#b9828e;--cream:#fffaf6;--ink:#30252b;--muted:#786b70;--line:#eadde0;--gold:#c49b62}
+    *{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+    a{color:inherit;text-decoration:none} button,input,textarea,select{font:inherit}
+    .topbar{background:var(--plum);color:#fff;text-align:center;padding:9px 14px;font-size:12px;letter-spacing:1.5px}
+    header{position:sticky;top:0;z-index:10;background:rgba(255,250,246,.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+    .nav{max-width:1150px;margin:auto;padding:15px 22px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+    .logo{font-family:Georgia,serif;font-size:25px;letter-spacing:3px;color:var(--plum);font-weight:bold}.logo small{display:block;font:9px Arial;letter-spacing:4px;text-align:center;margin-top:3px}
+    .navlinks{display:flex;gap:24px;font-size:13px;color:var(--muted)}.navlinks a:hover{color:var(--rose)}
+    .btn{display:inline-block;border:0;border-radius:3px;padding:13px 20px;background:var(--plum);color:white;font-size:12px;letter-spacing:1px;text-transform:uppercase;cursor:pointer}
+    .btn.light{background:transparent;color:var(--plum);border:1px solid var(--plum)}.btn:hover{opacity:.88}
+    .hero{max-width:1150px;margin:26px auto 55px;padding:0 22px;display:grid;grid-template-columns:1fr 1fr;min-height:440px;background:#f2e6e5}
+    .hero-copy{padding:65px 8% 55px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+    .eyebrow{font-size:11px;letter-spacing:3px;color:var(--rose);text-transform:uppercase}
+    h1,h2,h3{font-family:Georgia,'Times New Roman',serif;font-weight:normal}
+    h1{font-size:clamp(42px,6vw,68px);line-height:1.04;color:var(--plum);margin:18px 0}
+    .hero-copy p{color:var(--muted);line-height:1.8;max-width:420px;font-size:15px;margin:0 0 25px}
+    .hero-image{min-height:440px;background:linear-gradient(0deg,rgba(40,20,30,.08),rgba(40,20,30,.02)),url('https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=1200&q=85') center/cover}
+    section{max-width:1150px;margin:0 auto;padding:30px 22px 55px}
+    .section-head{text-align:center;margin-bottom:28px}.section-head h2{font-size:36px;color:var(--plum);margin:9px 0}.section-head p{color:var(--muted);font-size:14px}
+    .categories{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+    .category{position:relative;min-height:260px;display:flex;align-items:flex-end;overflow:hidden;background:#eee}
+    .category img{position:absolute;width:100%;height:100%;object-fit:cover;transition:transform .5s}.category:hover img{transform:scale(1.04)}
+    .category span{position:relative;background:rgba(255,250,246,.93);padding:17px 22px;margin:0 0 18px 18px;color:var(--plum);font:24px Georgia}
+    .filters{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:20px 0 28px}
+    .filter{border:1px solid var(--line);background:transparent;color:var(--muted);padding:9px 15px;border-radius:30px;font-size:12px;cursor:pointer}
+    .filter.active,.filter:hover{background:var(--plum);color:white;border-color:var(--plum)}
+    .products{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+    .product{background:white;border:1px solid var(--line);padding-bottom:17px}
+    .product img{width:100%;height:245px;object-fit:cover;background:#f0e8e7}
+    .product-info{padding:14px 15px}.product-info h3{font-size:21px;color:var(--plum);margin:0 0 7px}
+    .product-info p{font-size:12px;color:var(--muted);margin:0 0 12px;line-height:1.5}
+    .price{font-weight:bold;color:var(--plum);font-size:14px;margin-bottom:13px}
+    .product .btn{padding:10px 13px;font-size:10px}
+    .about{background:#f3e9e8;max-width:none;padding:55px 22px}.about-inner{max-width:850px;margin:auto;text-align:center}
+    .about h2{font-size:36px;color:var(--plum);margin:12px 0}.about p{color:var(--muted);line-height:1.9;font-size:14px}
+    .contact-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:35px;align-items:start}
+    .contact-copy h2{font-size:36px;color:var(--plum);margin:0 0 12px}.contact-copy p{color:var(--muted);line-height:1.8;font-size:14px}
+    form{background:white;border:1px solid var(--line);padding:22px;display:grid;gap:13px}
+    label{font-size:12px;color:var(--plum);font-weight:bold}
+    input,textarea,select{width:100%;margin-top:6px;padding:12px;border:1px solid var(--line);background:#fffdfc;color:var(--ink);border-radius:2px}
+    textarea{min-height:105px;resize:vertical}
+    .note{font-size:11px;color:var(--muted);line-height:1.5}
+    footer{background:var(--plum);color:#f9edf0;text-align:center;padding:30px 18px;font-size:12px;line-height:1.9}
+    footer strong{font:22px Georgia;letter-spacing:3px}
+    .whatsapp-float{position:fixed;right:18px;bottom:18px;z-index:20;background:#218c58;color:white;border-radius:30px;padding:13px 17px;font-size:12px;box-shadow:0 5px 18px #0002}
+    @media(max-width:720px){.nav{padding:12px 15px}.navlinks{gap:12px;font-size:11px}.navlinks a:nth-child(2){display:none}.logo{font-size:21px}.hero{grid-template-columns:1fr;margin:14px auto 35px;padding:0}.hero-copy{padding:45px 26px}.hero-image{min-height:290px;grid-row:1}.categories{grid-template-columns:1fr}.category{min-height:220px}.products{grid-template-columns:repeat(2,1fr);gap:12px}.product img{height:180px}.product-info{padding:11px}.product-info h3{font-size:18px}.contact-grid{grid-template-columns:1fr}section{padding-left:16px;padding-right:16px}.section-head h2{font-size:30px}}
+    @media(max-width:390px){.products{grid-template-columns:1fr}.product img{height:240px}.navlinks{gap:8px}.navlinks a{font-size:10px}}
+  </style>
+</head>
+<body>
+  <div class="topbar">A LITTLE SPARKLE, A LOT OF LOVE — WELCOME TO SAAN COLLECTION</div>
+  <header>
+    <nav class="nav">
+      <a class="logo" href="#home">SAAN<small>COLLECTION</small></a>
+      <div class="navlinks"><a href="#home">Home</a><a href="#collections">Collections</a><a href="#about">Our Story</a><a href="#contact">Contact</a></div>
+      <a class="btn" href="#collections">Shop now</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero" id="home">
+      <div class="hero-copy">
+        <span class="eyebrow">Jewellery • Crochet • Handmade</span>
+        <h1>Little details.<br>Lasting charm.</h1>
+        <p>Discover beautiful artificial jewellery and thoughtful handmade crochet creations, selected to add a special touch to your everyday style.</p>
+        <a class="btn" href="#collections">Explore collection</a>
+      </div>
+      <div class="hero-image" role="img" aria-label="Elegant jewellery collection"></div>
+    </div>
+
+    <section id="collections">
+      <div class="section-head"><span class="eyebrow">Made to make you smile</span><h2>Our Collections</h2><p>Find a little something that feels just like you.</p></div>
+      <div class="categories">
+        <a class="category" href="#products" onclick="setFilter('jewellery')"><img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=900&q=80" alt="Artificial jewellery"><span>Artificial Jewellery</span></a>
+        <a class="category" href="#products" onclick="setFilter('crochet')"><img src="https://images.unsplash.com/photo-1604881988758-f76ad2f7?auto=format&fit=crop&w=900&q=80" alt="Handmade crochet" onerror="this.src='https://images.unsplash.com/photo-1610701596007-11502861dcfa?auto=format&fit=crop&w=900&q=80'"><span>Handmade Crochet</span></a>
+      </div>
+
+      <div class="section-head" style="margin-top:55px" id="products"><span class="eyebrow">A few favourites</span><h2>Featured Products</h2><p>Sample items — replace these with your own products and prices.</p></div>
+      <div class="filters">
+        <button class="filter active" onclick="setFilter('all',this)">All</button>
+        <button class="filter" onclick="setFilter('jewellery',this)">Jewellery</button>
+        <button class="filter" onclick="setFilter('crochet',this)">Crochet</button>
+      </div>
+      <div class="products" id="productGrid">
+        <article class="product" data-type="jewellery"><img src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=700&q=80" alt="Gold tone earrings"><div class="product-info"><h3>Golden Glow Earrings</h3><p>Elegant statement earrings for special moments.</p><div class="price">PKR 850</div><button class="btn" onclick="orderProduct('Golden Glow Earrings')">Order on WhatsApp</button></div></article>
+        <article class="product" data-type="jewellery"><img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=700&q=80" alt="Necklace"><div class="product-info"><h3>Everyday Necklace</h3><p>A delicate piece to complement your look.</p><div class="price">PKR 1,200</div><button class="btn" onclick="orderProduct('Everyday Necklace')">Order on WhatsApp</button></div></article>
+        <article class="product" data-type="jewellery"><img src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=700&q=80" alt="Bracelet"><div class="product-info"><h3>Classic Bracelet</h3><p>Simple, graceful and easy to style.</p><div class="price">PKR 650</div><button class="btn" onclick="orderProduct('Classic Bracelet')">Order on WhatsApp</button></div></article>
+        <article class="product" data-type="crochet"><img src="images/crochet-rose-pearl.jpg" alt="Red crochet roses with green leaves and pearl detailing"><div class="product-info"><h3>Crochet Rose &amp; Pearl Design</h3><p>Handmade red crochet roses with green leaves and pearl detailing.</p><div class="price">Price on request</div><button class="btn" onclick="orderProduct('Crochet Rose & Pearl Design')">Order on WhatsApp</button></div></article>
+        <article class="product" data-type="crochet"><img src="https://images.unsplash.com/photo-1610701596007-11502861dcfa?auto=format&fit=crop&w=700&q=80" alt="Handmade craft"><div class="product-info"><h3>Crochet Mini Bag</h3><p>A cute accessory for your everyday essentials.</p><div class="price">PKR 1,800</div><button class="btn" onclick="orderProduct('Crochet Mini Bag')">Order on WhatsApp</button></div></article>
+        <article class="product" data-type="crochet"><img src="https://images.unsplash.com/photo-1602523961358-f9f03dd557db?auto=format&fit=crop&w=700&q=80" alt="Handmade flower craft"><div class="product-info"><h3>Custom Crochet Gift</h3><p>Made with care for your special occasions.</p><div class="price">Price on request</div><button class="btn" onclick="orderProduct('Custom Crochet Gift')">Order on WhatsApp</button></div></article>
+        <article class="product" data-type="crochet"><img src="images/crochet-red-rose-pearl-set.jpg" alt="Red crochet rose and pearl handmade accessory set"><div class="product-info"><h3>Red Rose &amp; Pearl Crochet Set</h3><p>Handmade red crochet roses with pearl detailing. Contact us for set details and availability.</p><div class="price">Price on request</div><button class="btn" onclick="orderProduct('Red Rose & Pearl Crochet Set')">Order on WhatsApp</button></div></article>
+      </div>
+    </section>
+
+    <div class="about" id="about"><div class="about-inner"><span class="eyebrow">A little about us</span><h2>Made with care, chosen with love.</h2><p>Welcome to SAAN Collection — a small boutique bringing together beautiful artificial jewellery and handmade crochet creations. We believe the smallest details can make a day feel special. Browse our collection and contact us for orders, custom requests and availability.</p></div></div>
+
+    <section id="contact">
+      <div class="contact-grid">
+        <div class="contact-copy"><span class="eyebrow">We'd love to hear from you</span><h2>Let's get in touch.</h2><p>Have a question, want to place an order, or need a custom crochet design? Send us a message using the form or chat with us on WhatsApp.</p><a class="btn" href="#" onclick="openWhatsApp('Hello SAAN Collection! I would like to know more about your products.');return false;">Chat on WhatsApp</a></div>
+        <form id="contactForm">
+          <label>Your name<input id="customerName" required placeholder="Enter your name"></label>
+          <label>Email address<input id="customerEmail" type="email" required placeholder="you@example.com"></label>
+          <label>What are you interested in?
+            <select id="interest"><option>Artificial Jewellery</option><option>Handmade Crochet</option><option>Custom Order</option><option>General Enquiry</option></select>
+          </label>
+          <label>Your message<textarea id="customerMessage" required placeholder="Tell us what you're looking for..."></textarea></label>
+          <button class="btn" type="submit">Send enquiry</button>
+          <p class="note">When submitted, your email app will open with your message ready to send. This starter website does not store form submissions.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer><strong>SAAN COLLECTION</strong><br>Artificial Jewellery • Handmade Crochet<br>© <span id="year"></span> SAAN Collection. All rights reserved.</footer>
+  <a class="whatsapp-float" href="#" onclick="openWhatsApp('Hello SAAN Collection!');return false;">WhatsApp us</a>
+
+  <script>
+    // SETUP: Replace these two values with your own details before publishing.
+    const WHATSAPP_NUMBER = "92XXXXXXXXXX"; // Pakistan format, digits only; example: 923001234567
+    const CONTACT_EMAIL = "your-email@example.com";
+
+    function openWhatsApp(message){
+      if(WHATSAPP_NUMBER.includes("X")){alert("Please add your WhatsApp number in the website setup before using this button.");return;}
+      window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(message),"_blank");
+    }
+    function orderProduct(name){openWhatsApp("Hello SAAN Collection! I would like to order: "+name+". Please confirm availability and delivery details.");}
+    function setFilter(type,button){
+      document.querySelectorAll(".product").forEach(card=>card.style.display=(type==="all"||card.dataset.type===type)?"block":"none");
+      if(button){document.querySelectorAll(".filter").forEach(b=>b.classList.remove("active"));button.classList.add("active");}
+      else{document.querySelectorAll(".filter").forEach(b=>b.classList.toggle("active",b.textContent.toLowerCase()===type||type==="all"&&b.textContent==="All"));}
+    }
+    document.getElementById("contactForm").addEventListener("submit",function(e){
+      e.preventDefault();
+      if(CONTACT_EMAIL.includes("example.com")){alert("Please add your email address in the website setup before receiving enquiries.");return;}
+      const name=document.getElementById("customerName").value;
+      const email=document.getElementById("customerEmail").value;
+      const interest=document.getElementById("interest").value;
+      const message=document.getElementById("customerMessage").value;
+      const subject=encodeURIComponent("SAAN Collection enquiry - "+interest);
+      const body=encodeURIComponent("Name: "+name+"\nEmail: "+email+"\nInterested in: "+interest+"\n\nMessage:\n"+message);
+      window.location.href="mailto:"+CONTACT_EMAIL+"?subject="+subject+"&body="+body;
+    });
+    document.getElementById("year").textContent=new Date().getFullYear();
+  </script>
+</body>
+</html>
